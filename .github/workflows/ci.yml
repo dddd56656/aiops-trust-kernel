@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile check
+        run: python -m compileall -q trust_kernel tests
+
+      - name: Run unit, concurrency stress, and fuzz tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run CLI end-to-end demo
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m trust_kernel.cli demo
+
+      - name: Run SCD2 audit demo
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m trust_kernel.cli audit-demo

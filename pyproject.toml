@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiops-trust-kernel"
+version = "0.1.0"
+description = "Zero-dependency Python 3.10+ Trust & Durability Micro-Kernel distilled from multi-flagship AIOps systems (Auth/RBAC, PII Guard, SQLite WAL Outbox, Resilience, W3C Trace/Prometheus Telemetry, SCD2 Engine)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "苏炜炜 (Su Weiwei)" },
+]
+keywords = ["aiops", "jwt", "rbac", "pii", "outbox", "idempotency", "circuit-breaker", "prometheus", "traceparent", "scd2", "sqlite-wal"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.scripts]
+trust-kernel = "trust_kernel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["trust_kernel*"]

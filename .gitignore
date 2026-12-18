@@ -1,0 +1,26 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging / build outputs
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Runtime SQLite artifacts
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Local env & OS files
+.env
+.DS_Store
+Thumbs.db
